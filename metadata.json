@@ -1,0 +1,6 @@
+{
+  "name": "SugarPop 3D",
+  "description": "A vibrant 3D match-3 candy puzzle game with realistic spring physics, procedural audio, power-ups, daily challenges, online leaderboards, a custom level editor, social share buttons, and real-time WebSocket multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

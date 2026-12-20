@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #e11d48;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars for overlays */
+.sugar-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.sugar-scroll::-webkit-scrollbar-track {
+  background: rgba(36, 27, 53, 0.05);
+  border-radius: 999px;
+}
+.sugar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(219, 39, 119, 0.35);
+  border-radius: 999px;
+}
+.sugar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(219, 39, 119, 0.55);
+}
+
+/* Floating combo pop animation */
+@keyframes comboPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.08);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.92);
+  }
+}
+
+.animate-combo-pop {
+  animation: comboPop 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-combo-pop {
+    animation-duration: 0.2s;
+  }
+}

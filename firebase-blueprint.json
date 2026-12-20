@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player statistics and progression profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest score achieved by the player"
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total completed matches"
+        },
+        "wins": {
+          "type": "integer",
+          "description": "Total multiplayer victories"
+        },
+        "dailyStreak": {
+          "type": "integer",
+          "description": "Consecutive daily challenges completed"
+        },
+        "lastDailyDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "bestScore", "gamesPlayed", "wins", "dailyStreak", "lastDailyDate", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public high score entry for classic arcade, daily challenge, custom level, or multiplayer mode.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "score": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["classic", "daily", "custom", "multiplayer"]
+        },
+        "levelRef": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "maxCombo": {
+          "type": "integer"
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "score", "mode", "levelRef", "dateKey", "maxCombo", "stars", "isPublic", "createdAt"]
+    },
+    "CustomLevel": {
+      "title": "CustomLevel",
+      "description": "Community-created candy puzzle level built in the level editor.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "size": {
+          "type": "integer"
+        },
+        "moves": {
+          "type": "integer"
+        },
+        "targetScore": {
+          "type": "integer"
+        },
+        "numColors": {
+          "type": "integer"
+        },
+        "cells": {
+          "type": "array",
+          "description": "Flat board layout encoding (length == size * size, integers 0..10)"
+        },
+        "playsCount": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "authorName", "title", "description", "size", "moves", "targetScore", "numColors", "cells", "playsCount", "isPublic", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player statistics owned strictly by the matching Auth UID."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public high score submissions across classic, daily, custom, and multiplayer modes."
+    },
+    "/customLevels/{levelId}": {
+      "schema": { "$ref": "#/entities/CustomLevel" },
+      "description": "User-authored puzzle levels from the level editor."
+    }
+  }
+}
